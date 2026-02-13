@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consultoria Jurídica Estratégica | Gestão de Alta Performance</title>
+    <meta name="description" content="Consultoria empresarial, contratos, compliance e gestão de riscos para negócios que precisam de clareza, prevenção e tomada de decisão precisa.">
+    
+    <script async src="https://www.googletagmanager.com/gtag/js?id=SEU_ID_AQUI"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'SEU_ID_AQUI');
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================================================
+           1. VARIÁVEIS E RESET GLOBAL
+           ========================================================================== */
+        :root {
+            --color-primary: #0F172A; /* Azul Marinho Profundo */
+            --color-secondary: #C5A880; /* Dourado Acetinado */
+            --color-secondary-hover: #b0946d;
+            --color-bg-light: #F8FAFC;
+            --color-bg-white: #FFFFFF;
+            --color-text-dark: #1E293B;
+            --color-text-muted: #64748B;
+            --color-border: #E2E8F0;
+            
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Inter', sans-serif;
+            
+            --spacing-section: 100px;
+            --transition: all 0.3s ease-in-out;
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--color-text-dark);
+            background-color: var(--color-bg-white);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, .serif {
+            font-family: var(--font-heading);
+            font-weight: 600;
+            color: var(--color-primary);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        section {
+            padding: var(--spacing-section) 0;
+        }
+
+        /* Botões */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 28px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            border-radius: 2px;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--color-secondary);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--color-secondary-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--color-primary);
+            border: 1px solid var(--color-primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--color-primary);
+            color: #fff;
+        }
+
+        /* ==========================================================================
+           2. HEADER FIXO
+           ========================================================================== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: var(--color-bg-white);
+            z-index: 1000;
+            transition: var(--transition);
+            border-bottom: 1px solid transparent;
+        }
+
+        header.scrolled {
+            box-shadow: var(--shadow-sm);
+            border-bottom: 1px solid var(--color-border);
+            padding: 5px 0;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--color-secondary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 32px;
+            align-items: center;
+        }
+
+        nav a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--color-text-dark);
+        }
+
+        nav a:hover {
+            color: var(--color-secondary);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--color-primary);
+            cursor: pointer;
+        }
+
+        /* ==========================================================================
+           3. HERO SECTION
+           ========================================================================== */
+        .hero {
+            padding-top: 160px;
+            padding-bottom: 100px;
+            background-color: var(--color-bg-light);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+
+        .hero-text p {
+            font-size: 1.15rem;
+            color: var(--color-text-muted);
+            margin-bottom: 40px;
+            max-width: 90%;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+        }
+
+        .hero-visual {
+            position: relative;
+            height: 500px;
+            background: linear-gradient(135deg, var(--color-primary), #1e2d4a);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Decoração minimalista na área visual */
+        .hero-visual::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(197,168,128,0.1) 0%, transparent 60%);
+        }
+
+        /* ==========================================================================
+           4. POR QUE CONSULTORIA IMPORTA
+           ========================================================================== */
+        .why-consulting {
+            background-color: var(--color-bg-white);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .icon-box {
+            padding: 40px 30px;
+            background: var(--color-bg-light);
+            border: 1px solid var(--color-border);
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+
+        .icon-box:hover {
+            box-shadow: var(--shadow-md);
+            border-color: var(--color-secondary);
+        }
+
+        .icon-box svg {
+            width: 40px;
+            height: 40px;
+            fill: var(--color-secondary);
+            margin-bottom: 24px;
+        }
+
+        .icon-box h3 {
+            font-size: 1.25rem;
+            margin-bottom: 16px;
+            font-family: var(--font-body);
+        }
+
+        .icon-box p {
+            font-size: 0.95rem;
+            color: var(--color-text-muted);
+        }
+
+        /* ==========================================================================
+           5. COMO FUNCIONA (JORNADA)
+           ========================================================================== */
+        .how-it-works {
+            background-color: var(--color-primary);
+            color: var(--color-bg-white);
+        }
+
+        .how-it-works h2, .how-it-works .serif {
+            color: var(--color-bg-white);
+        }
+
+        .journey-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-top: 60px;
+            position: relative;
+        }
+
+        /* Linha conectora */
+        .journey-grid::before {
+            content: '';
+            position: absolute;
+            top: 25px;
+            left: 50px;
+            right: 50px;
+            height: 1px;
+            background-color: rgba(255,255,255,0.2);
+            z-index: 1;
+        }
+
+        .step {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background-color: var(--color-secondary);
+            color: var(--color-primary);
+            font-weight: 700;
+            font-size: 1.2rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            font-family: var(--font-heading);
+        }
+
+        .step h4 {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: var(--color-secondary);
+            font-family: var(--font-body);
+        }
+        
+        .step p {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.7);
+        }
+
+        .journey-cta {
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        /* ==========================================================================
+           6. SERVIÇOS
+           ========================================================================== */
+        .services {
+            background-color: var(--color-bg-light);
+        }
+
+        .grid-2x2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .service-card {
+            background: var(--color-bg-white);
+            padding: 50px 40px;
+            border: 1px solid var(--color-border);
+            border-left: 4px solid var(--color-primary);
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+            border-left-color: var(--color-secondary);
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+        }
+
+        /* Banner Newsletter */
+        .newsletter-banner {
+            background-color: var(--color-primary);
+            padding: 40px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: white;
+        }
+
+        .newsletter-banner h3 {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0;
+        }
+
+        /* ==========================================================================
+           7. PARA QUEM É & DIFERENCIAIS
+           ========================================================================== */
+        .split-section {
+            background-color: var(--color-bg-white);
+        }
+
+        .split-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+        }
+
+        .target-audience ul {
+            list-style: none;
+        }
+
+        .target-audience li {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 16px;
+            font-size: 1.1rem;
+            color: var(--color-text-dark);
+        }
+
+        .target-audience li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: var(--color-secondary);
+            font-size: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .differentials-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .diff-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .diff-item::before {
+            content: '';
+            display: block;
+            width: 8px;
+            height: 8px;
+            background-color: var(--color-secondary);
+            margin-top: 8px;
+            border-radius: 50%;
+        }
+
+        .diff-item p {
+            font-weight: 500;
+            font-size: 1.05rem;
+        }
+
+        /* ==========================================================================
+           8. DEPOIMENTOS (SLIDER JS PURO)
+           ========================================================================== */
+        .testimonials {
+            background-color: var(--color-bg-light);
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .slider-container {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .slider-track {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .slide {
+            min-width: 100%;
+            padding: 20px 40px;
+        }
+
+        .slide blockquote {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-style: italic;
+            color: var(--color-primary);
+            line-height: 1.4;
+            margin-bottom: 24px;
+        }
+
+        .slider-controls {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 30px;
+        }
+
+        .slider-btn {
+            background: none;
+            border: 1px solid var(--color-border);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-primary);
+        }
+
+        .slider-btn:hover {
+            background-color: var(--color-primary);
+            color: white;
+            border-color: var(--color-primary);
+        }
+
+        /* ==========================================================================
+           9. CONTEÚDO (INSIGHTS)
+           ========================================================================== */
+        .insights {
+            background-color: var(--color-bg-white);
+        }
+
+        .insight-card {
+            border: 1px solid var(--color-border);
+            border-radius: 4px;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .insight-card:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        .insight-img {
+            height: 200px;
+            background-color: var(--color-border);
+            background-image: linear-gradient(45deg, #f1f5f9 25%, transparent 25%, transparent 75%, #f1f5f9 75%, #f1f5f9), linear-gradient(45deg, #f1f5f9 25%, transparent 25%, transparent 75%, #f1f5f9 75%, #f1f5f9);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+        }
+
+        .insight-content {
+            padding: 30px;
+        }
+
+        .insight-content h3 {
+            font-size: 1.25rem;
+            margin-bottom: 16px;
+        }
+
+        .newsletter-form {
+            max-width: 500px;
+            margin: 60px auto 0;
+            display: flex;
+            gap: 10px;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 14px 20px;
+            border: 1px solid var(--color-border);
+            border-radius: 2px;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .newsletter-form input:focus {
+            border-color: var(--color-primary);
+        }
+
+        /* ==========================================================================
+           10. FAQ (ACCORDION)
+           ========================================================================== */
+        .faq {
+            background-color: var(--color-bg-light);
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--color-bg-white);
+            border: 1px solid var(--color-border);
+            margin-bottom: 16px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            width: 100%;
+            text-align: left;
+            padding: 24px 30px;
+            background: none;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--color-primary);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: var(--font-body);
+        }
+
+        .faq-icon {
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+            color: var(--color-secondary);
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+            background-color: var(--color-bg-white);
+        }
+
+        .faq-answer p {
+            padding: 0 30px 24px;
+            color: var(--color-text-muted);
+        }
+
+        /* ==========================================================================
+           11. FINAL CTA & FOOTER
+           ========================================================================== */
+        .final-cta {
+            background-color: var(--color-primary);
+            color: white;
+            text-align: center;
+            padding: 120px 0;
+        }
+
+        .final-cta h2 {
+            color: white;
+            font-size: 3rem;
+            max-width: 800px;
+            margin: 0 auto 40px;
+        }
+
+        .final-cta .hero-buttons {
+            justify-content: center;
+        }
+
+        footer {
+            background-color: #0B1121;
+            color: var(--color-text-muted);
+            padding: 60px 0 30px;
+            font-size: 0.9rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+
+        .footer-brand .logo {
+            color: white;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        footer h4 {
+            color: white;
+            font-family: var(--font-body);
+            margin-bottom: 20px;
+            font-size: 1rem;
+        }
+
+        footer ul {
+            list-style: none;
+        }
+
+        footer ul li {
+            margin-bottom: 12px;
+        }
+
+        footer a:hover {
+            color: var(--color-secondary);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 30px;
+            text-align: center;
+        }
+
+        /* ==========================================================================
+           12. RESPONSIVO
+           ========================================================================== */
+        @media (max-width: 992px) {
+            .hero-grid, .split-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .hero-text h1 {
+                font-size: 2.8rem;
+            }
+            .hero-visual {
+                height: 350px;
+            }
+            .grid-3, .journey-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .journey-grid::before {
+                display: none;
+            }
+            .newsletter-banner {
+                flex-direction: column;
+                text-align: center;
+                gap: 24px;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: none; /* Menu mobile via JS poderia ser adicionado aqui, simplificado para a landing page */
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background: var(--color-bg-white);
+                flex-direction: column;
+                padding: 20px 0;
+                box-shadow: var(--shadow-md);
+            }
+            nav ul.active {
+                display: flex;
+            }
+            .mobile-menu-btn {
+                display: block;
+            }
+            .btn-header {
+                display: none;
+            }
+            .grid-3, .journey-grid, .grid-2x2 {
+                grid-template-columns: 1fr;
+            }
+            .hero-buttons {
+                flex-direction: column;
+            }
+            .final-cta h2 {
+                font-size: 2.2rem;
+            }
+            .newsletter-form {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="header">
+        <div class="container header-content">
+            <a href="#" class="logo">Mendes<span>.</span></a>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="#consultoria">Consultoria</a></li>
+                    <li><a href="#servicos">Serviços</a></li>
+                    <li><a href="#diferenciais">Diferenciais</a></li>
+                    <li><a href="#conteudo">Conteúdo</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                </ul>
+            </nav>
+            <a href="#contato" class="btn btn-primary btn-header">Solicitar Proposta</a>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <h1>Gestão Jurídica de alta performance para empresas que não podem parar de crescer</h1>
+                <p>Consultoria empresarial, contratos, compliance e gestão de riscos para negócios que precisam de clareza, prevenção e tomada de decisão precisa.</p>
+                <div class="hero-buttons">
+                    <a href="#contato" class="btn btn-primary">Solicitar Proposta Empresarial</a>
+                    <a href="#contato" class="btn btn-outline">Falar com o Escritório</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                </div>
+        </div>
+    </section>
+
+    <section class="why-consulting" id="consultoria">
+        <div class="container">
+            <div class="section-header">
+                <h2>Por que a consultoria importa?</h2>
+            </div>
+            <div class="grid-3">
+                <div class="icon-box">
+                    <svg viewBox="0 0 24 24"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg>
+                    <h3>Crescimento exige estrutura</h3>
+                    <p>Negócios em expansão precisam de processos, contratos sólidos e decisões consistentes para evitar riscos e interrupções.</p>
+                </div>
+                <div class="icon-box">
+                    <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
+                    <h3>Prevenção é mais inteligente</h3>
+                    <p>Grande parte dos conflitos nasce de omissões simples. A prevenção age antes que a reação seja necessária e custosa.</p>
+                </div>
+                <div class="icon-box">
+                    <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+                    <h3>Foco no seu negócio</h3>
+                    <p>Empresas não precisam de apagar incêndios. Precisam de acompanhamento contínuo que antecipe problemas operacionais.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <h2>O processo consultivo</h2>
+                <p>Nossa metodologia para proteger e escalar o seu negócio.</p>
+            </div>
+            <div class="journey-grid">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h4>Diagnóstico Empresarial</h4>
+                    <p>Mapeamento de riscos, passivos e oportunidades estruturais.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h4>Planejamento Jurídico</h4>
+                    <p>Criação de estratégias e adequação de documentos fundamentais.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h4>Acompanhamento Contínuo</h4>
+                    <p>Consultoria diária para gestores e lideranças da empresa.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h4>Gestão de Conflitos</h4>
+                    <p>Suporte direto em negociações e decisões críticas do negócio.</p>
+                </div>
+            </div>
+            <div class="journey-cta">
+                <a href="#contato" class="btn btn-primary">Agendar Diagnóstico Estratégico</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="services" id="servicos">
+        <div class="container">
+            <div class="section-header">
+                <h2>Nossas Especialidades</h2>
+            </div>
+            <div class="grid-2x2">
+                <div class="service-card">
+                    <h3>Consultoria Jurídica Contínua</h3>
+                    <p>Assessoria ágil para as demandas diárias da diretoria e gestores, garantindo segurança em cada passo da operação.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Contratos e Parcerias</h3>
+                    <p>Elaboração, revisão e negociação de contratos comerciais, societários e de prestação de serviços com foco em proteção.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Compliance e Governança</h3>
+                    <p>Estruturação de políticas internas, códigos de conduta e adequação às normas vigentes para mitigação de riscos.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Auditoria Trabalhista e RH</h3>
+                    <p>Suporte preventivo ao setor de Recursos Humanos, adequação de rotinas e prevenção de passivos trabalhistas.</p>
+                </div>
+            </div>
+            
+            <div class="newsletter-banner">
+                <h3>Decisões inteligentes começam com boa informação.</h3>
+                <a href="#conteudo" class="btn btn-outline" style="border-color: white; color: white;">Assine a Newsletter Negócios e Decisão</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="split-section" id="diferenciais">
+        <div class="container split-grid">
+            <div class="target-audience">
+                <h2 class="serif" style="margin-bottom: 30px; font-size: 2.2rem;">Para quem é a nossa consultoria?</h2>
+                <p style="margin-bottom: 24px; color: var(--color-text-muted);">Desenvolvemos soluções para empresas e líderes que:</p>
+                <ul>
+                    <li>Buscam prevenção jurídica constante</li>
+                    <li>Querem reduzir riscos operacionais e financeiros</li>
+                    <li>Precisam organizar contratos e parcerias</li>
+                    <li>Valorizam governança e compliance</li>
+                    <li>Enfrentam decisões complexas regularmente</li>
+                    <li>Desejam apoio contínuo à diretoria</li>
+                    <li>Querem estruturar o RH com segurança</li>
+                </ul>
+            </div>
+            
+            <div class="differentials">
+                <h2 class="serif" style="margin-bottom: 30px; font-size: 2.2rem;">Por que escolher o nosso escritório?</h2>
+                <div class="differentials-list">
+                    <div class="diff-item"><p>14 anos de atuação como Gerente Jurídica corporativa</p></div>
+                    <div class="diff-item"><p>Visão estratégica orientada a resultados práticos</p></div>
+                    <div class="diff-item"><p>Atendimento direto e exclusivo pela advogada titular</p></div>
+                    <div class="diff-item"><p>Clareza de comunicação, método e foco na prevenção</p></div>
+                    <div class="diff-item"><p>Relacionamento próximo e alinhado com gestores</p></div>
+                    <div class="diff-item"><p>Atuação discreta e eficiente na gestão de conflitos</p></div>
+                    <div class="diff-item"><p>Integração total com negociação estratégica empresarial</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <div class="container">
+            <div class="slider-container">
+                <div class="slider-track" id="sliderTrack">
+                    <div class="slide">
+                        <blockquote>“Ter uma consultoria contínua transformou nossa rotina. As decisões agora são tomadas com total segurança e previsibilidade.”</blockquote>
+                        <p><strong>Diretoria Executiva</strong> - Indústria</p>
+                    </div>
+                    <div class="slide">
+                        <blockquote>“Prevenção real. Processos organizados e uma redução drástica nos passivos que enfrentávamos antes da parceria.”</blockquote>
+                        <p><strong>Gestor de RH</strong> - Tecnologia</p>
+                    </div>
+                    <div class="slide">
+                        <blockquote>“A abordagem é técnica e humana. Entendem do nosso negócio e falam a linguagem dos nossos líderes, sem complicação.”</blockquote>
+                        <p><strong>CEO</strong> - Serviços Corporativos</p>
+                    </div>
+                </div>
+                <div class="slider-controls">
+                    <button class="slider-btn" onclick="moveSlide(-1)">←</button>
+                    <button class="slider-btn" onclick="moveSlide(1)">→</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="insights" id="conteudo">
+        <div class="container">
+            <div class="section-header">
+                <h2>Negócios e Decisão</h2>
+                <p>Análises e reflexões sobre o impacto jurídico nas estratégias empresariais.</p>
+            </div>
+            <div class="grid-3">
+                <div class="insight-card">
+                    <div class="insight-img"></div>
+                    <div class="insight-content">
+                        <h3>O impacto silencioso da nova NR-1</h3>
+                        <p style="color: var(--color-text-muted); font-size: 0.9rem;">Como a gestão de riscos ocupacionais afeta a responsabilidade direta dos administradores...</p>
+                    </div>
+                </div>
+                <div class="insight-card">
+                    <div class="insight-img"></div>
+                    <div class="insight-content">
+                        <h3>Risco de Continuidade</h3>
+                        <p style="color: var(--color-text-muted); font-size: 0.9rem;">O que acontece quando a sucessão ou um conflito societário paralisa as operações da sua empresa...</p>
+                    </div>
+                </div>
+                <div class="insight-card">
+                    <div class="insight-img"></div>
+                    <div class="insight-content">
+                        <h3>O perigo do Acordo de Boca</h3>
+                        <p style="color: var(--color-text-muted); font-size: 0.9rem;">A fragilidade jurídica nas parcerias informais e o custo da falta de um contrato bem amarrado...</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="newsletter-form">
+                <input type="email" placeholder="[Seu melhor e-mail]">
+                <button class="btn btn-primary">Quero receber os Insights</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq" id="faq">
+        <div class="container">
+            <div class="section-header">
+                <h2>Perguntas Frequentes</h2>
+            </div>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <button class="faq-question">A consultoria é mensal? <span class="faq-icon">+</span></button>
+                    <div class="faq-answer">
+                        <p>Sim. Nosso modelo principal é o de assessoria contínua (fee mensal), o que permite uma imersão real na sua empresa, garantindo prevenção estruturada ao invés de apenas apagar incêndios.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">Atende empresas pequenas? <span class="faq-icon">+</span></button>
+                    <div class="faq-answer">
+                        <p>Atendemos empresas que já possuem uma operação estruturada ou em fase de forte tração (expansão), independentemente do número de funcionários, desde que haja a necessidade de governança e gestão de riscos.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">Substitui jurídico interno? <span class="faq-icon">+</span></button>
+                    <div class="faq-answer">
+                        <p>Pode substituir totalmente a necessidade de montar um departamento jurídico interno (funcionando como seu jurídico terceirizado) ou pode atuar em parceria com seu time interno, trazendo visão de gerência corporativa.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">Inclui trabalhista? <span class="faq-icon">+</span></button>
+                    <div class="faq-answer">
+                        <p>Sim. O foco preventivo trabalhista e o suporte diário ao setor de RH são pilares essenciais da nossa consultoria contínua para evitar formação de passivo.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">Pode contratar serviços pontuais? <span class="faq-icon">+</span></button>
+                    <div class="faq-answer">
+                        <p>Atuamos com projetos pontuais específicos (como estruturação de um pacote complexo de contratos ou auditoria preventiva), mediante análise prévia de viabilidade.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="final-cta" id="contato">
+        <div class="container">
+            <h2>Sua empresa merece decisões seguras, previsíveis e estratégicas.</h2>
+            <div class="hero-buttons">
+                <a href="mailto:contato@escritorio.com" class="btn btn-primary" style="background-color: white; color: var(--color-primary);">Solicitar Proposta Empresarial</a>
+                <a href="#" class="btn btn-outline" style="border-color: white; color: white;">Falar com o Escritório</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <span class="logo">Mendes<span>.</span></span>
+                    <p>Gestão Jurídica de alta performance e consultoria corporativa especializada para empresas que buscam segurança e crescimento sustentável.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Links Rápidos</h4>
+                    <ul>
+                        <li><a href="#home">Início</a></li>
+                        <li><a href="#consultoria">A Consultoria</a></li>
+                        <li><a href="#servicos">Áreas de Atuação</a></li>
+                        <li><a href="#conteudo">Insights</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contato</h4>
+                    <ul>
+                        <li>contato@escritorio.com.br</li>
+                        <li>(00) 00000-0000</li>
+                        <li>Edifício Corporate Premium</li>
+                        <li>Sua Cidade, Estado</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Mendes Gestão Jurídica. Todos os direitos reservados. Design Exclusivo.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 1. HEADER SCROLL EFFECT
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // 2. MOBILE MENU TOGGLE
+        const mobileBtn = document.getElementById('mobileMenuBtn');
+        const navMenu = document.getElementById('navMenu');
+        mobileBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        // Fechar menu ao clicar em um link
+        document.querySelectorAll('#navMenu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // 3. SLIDER JS PURO
+        let currentSlide = 0;
+        const track = document.getElementById('sliderTrack');
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        function updateSlider() {
+            track.style.transform = `translateX(-${currentSlide * 100}%)`;
+        }
+
+        function moveSlide(direction) {
+            currentSlide += direction;
+            if (currentSlide < 0) {
+                currentSlide = totalSlides - 1;
+            } else if (currentSlide >= totalSlides) {
+                currentSlide = 0;
+            }
+            updateSlider();
+        }
+
+        // Auto-play do slider a cada 6 segundos
+        setInterval(() => {
+            moveSlide(1);
+        }, 6000);
+
+        // 4. FAQ ACCORDION
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                
+                // Fechar todos os abertos
+                faqItems.forEach(faq => {
+                    faq.classList.remove('active');
+                    faq.querySelector('.faq-answer').style.maxHeight = null;
+                });
+
+                // Abrir o clicado se não estava ativo
+                if (!isActive) {
+                    item.classList.add('active');
+                    const answer = item.querySelector('.faq-answer');
+                    answer.style.maxHeight = answer.scrollHeight + "px";
+                }
+            });
+        });
+    </script>
+</body>
+</html>
